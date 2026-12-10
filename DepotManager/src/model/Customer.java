@@ -26,31 +26,38 @@ public class Customer {
      * @throws IllegalArgumentException if any argument is invalid
      */
     public Customer(int sequenceNumber, String name, String parcelId) {
-        // TODO: implement this constructor as described in the Javadoc above.
+    	if (sequenceNumber<0) {
+    		throw new IllegalArgumentException("Negative Sequence Number");
+    	}
+    	if (name==null || name.isBlank() || parcelId==null || parcelId.isBlank())
+    	{
+    		throw new IllegalArgumentException("Null or Blank Parameter");
+    	}
+    	this.sequenceNumber=sequenceNumber;
+    	this.name=name;
+    	this.parcelId=parcelId;
+    		
     }
 
     /**
      * @return the customer's sequence number
      */
     public int getSequenceNumber() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+    	return sequenceNumber;
     }
 
     /**
      * @return the customer's name
      */
     public String getName() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+    	return name;
     }
 
     /**
      * @return the ID of the parcel the customer wants to collect
      */
     public String getParcelId() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+    	return parcelId;
     }
 
     /**
@@ -62,8 +69,14 @@ public class Customer {
      */
     @Override
     public boolean equals(Object o) {
-        // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+    	if (o instanceof Customer) {
+    		Customer other=(Customer) o;
+    		if (this.sequenceNumber==other.sequenceNumber && this.name.equals(other.name) && this.parcelId.equals(other.parcelId) )
+    		{
+    			return true;
+    		}
+    	}
+        return false;
     }
 
     /**
@@ -72,8 +85,9 @@ public class Customer {
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+    	return Objects.hash(sequenceNumber,name,parcelId);
+    	
+    	
     }
 
     /**
@@ -82,7 +96,6 @@ public class Customer {
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+    	return "| Sequence Number | " + sequenceNumber + " | Name | " + name + " | Parcel ID | " + parcelId;
     }
 }
