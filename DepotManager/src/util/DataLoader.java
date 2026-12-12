@@ -46,9 +46,46 @@ public final class DataLoader {
      *                                    fields, or holds invalid parcel data
      */
     public static List<Parcel> loadParcels(String filePath) throws IOException, InvalidParcelDataException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+    	List<Parcel> parcels = new ArrayList<>();
+    	try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){
+    	String line = reader.readLine();
+    	
+    	while (line != null)
+    	{
+    		line=line.trim();
+    		if (line.startsWith("#") || line.isBlank())
+    		{
+    			line=reader.readLine();
+    			continue;
+    		}
+    		String[] info = line.split(",");
+    		if (info.length !=6)
+    		{
+    			throw new InvalidParcelDataException("Does not contain exactly 6 fields");
+    		}
+    		
+    		try {
+    			String id = info[0].trim();
+    			double weight = Double.parseDouble(info[1].trim());
+    			double length = Double.parseDouble(info[2].trim());
+    			double width = Double.parseDouble(info[3].trim());
+    			double height = Double.parseDouble(info[4].trim());
+    			int daysInDepot = Integer.parseInt(info[5].trim());
+    			
+    			Parcel parcel= new Parcel(id,weight,length,width,height,daysInDepot);
+    			parcels.add(parcel);
+    		} catch (NumberFormatException e) {
+    			throw new InvalidParcelDataException("Holds invalid parcel data");
+    		}
+    		line=reader.readLine();
+    		
+    	}
+    	
+    	
     }
+    	return parcels;
+    }
+    
 
     /**
      * Reads customers from a text file in the format described above. Leading
@@ -60,7 +97,34 @@ public final class DataLoader {
      *                     three fields
      */
     public static List<Customer> loadCustomers(String filePath) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+    	List<Customer> customers = new ArrayList<>();
+    	BufferedReader reader = new BufferedReader(new FileReader(filePath));
+    	String line = reader.readLine();
+    	
+    	while (line != null)
+    	{
+    		line=line.trim();
+    		if (line.startsWith("#") || line.isBlank())
+    		{
+    			line=reader.readLine();
+    			continue;
+    		}
+    		String[] info = line.split(",");
+    		if (info.length !=3)
+    		{
+    			reader.close();
+    			throw new IOException("Does not contain exactly 3 fields");
+    		}
+			int sequenceNumber = Integer.parseInt(info[0].trim());
+			String name = info[1].trim();
+			String parcelId = info[2].trim();
+			
+			Customer customer = new Customer(sequenceNumber,name,parcelId);
+			customers.add(customer);
+	    	line=reader.readLine();
+    	}
+        reader.close();
+        return customers;
+
     }
 }

@@ -50,6 +50,47 @@ public final class ReportWriter {
      * @throws IOException if the file cannot be written
      */
     public static void writeReport(String filePath, ParcelMap parcelMap) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
+        List<Parcel> parcels = parcelMap.getAllParcels();
+        Worker worker = new Worker("Reporter");
+        try (PrintWriter w = new PrintWriter(new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8))){
+        w.println("=== END OF DAY REPORT ===");
+        w.println("COLLECTED PARCELS:");
+        int totalUncollected=0;
+        int totalCollected=0;
+        double totalFees=0;
+        		
+        		for (Parcel parcel: parcels)
+        		{
+        			if (parcel.isCollected()==true)
+        			{
+        				w.println("ID: " + parcel.getId() + " | Fee " + worker.calculateFee(parcel));
+        				totalFees+=worker.calculateFee(parcel);
+        				totalCollected+=1;
+        			}
+        			}
+    			if (totalCollected==0)
+    			{
+    				w.println("none");
+        		}
+        w.println("UNCOLLECTED PARCELS:");
+        		for (Parcel parcel:parcels)
+        		{
+        			if (parcel.isCollected()==false)
+        			{
+        				w.println("ID: " + parcel.getId() + " | Weight: " + parcel.getWeight() + " | Dimensions: " + parcel.getLength() + " x " + parcel.getWidth() + " x " + parcel.getHeight() + " | Days In Depot: " + parcel.getDaysInDepot() );
+        				totalUncollected+=1;
+        			}
+        		}
+    			if (totalUncollected==0)
+    			{
+    				w.println("none");
+    			}
+        int totalParcels=totalCollected+totalUncollected;
+        w.println("SUMMARY:");
+        w.println("Total parcels: " + totalParcels);
+        w.println("Collected: " + totalCollected);
+        w.println("Uncollected: " +totalUncollected);
+        w.println("Total fees collected: £" + String.format("%.2f", totalFees));
+    }
     }
 }
