@@ -4,6 +4,7 @@
  * name, parameter list or return type. You may add private fields and
  * private helper methods.
  */
+
 package view;
 
 import model.Parcel;
@@ -12,6 +13,7 @@ import model.ParcelMap;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+
 
 /** Displays the list of parcels still awaiting collection. */
 public class ParcelListPanel extends JPanel {
@@ -25,7 +27,9 @@ public class ParcelListPanel extends JPanel {
      * Creates the panel that lists the parcels awaiting collection.
      */
     public ParcelListPanel() {
-        // TODO: implement this constructor as described in the Javadoc above.
+    	setLayout(new BorderLayout());
+    	add(new JLabel("Parcels Waiting Collection"),BorderLayout.NORTH);
+    	add(new JScrollPane(parcelList),BorderLayout.CENTER);
     }
 
     /**
@@ -35,6 +39,21 @@ public class ParcelListPanel extends JPanel {
      * @param parcelMap the parcels to display
      */
     public void refresh(ParcelMap parcelMap) {
-        // TODO: implement this method as described in the Javadoc above.
+    	listModel.clear();
+    	
+    	List<Parcel> parcels = parcelMap.getUncollectedSortedByDaysInDepot();
+    	for (Parcel parcel : parcels)
+    	{
+    		String data = "ID: " + parcel.getId() + " | Days in depot " + parcel.getDaysInDepot();
+    		listModel.addElement(data);
+    		
+    	}
     }
+    
+    
+    
 }
+
+
+
+

@@ -8,6 +8,8 @@ package view;
 
 import model.ProcessingResult;
 
+
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -23,7 +25,11 @@ public class ProcessingPanel extends JPanel {
      * processing of a customer.
      */
     public ProcessingPanel() {
-        // TODO: implement this constructor as described in the Javadoc above.
+    	setLayout(new BorderLayout());
+
+        add(new JLabel("Latest Proccess Customer"), BorderLayout.NORTH);
+        detailsArea.setEditable(false);
+        add(new JScrollPane(detailsArea), BorderLayout.CENTER);
     }
 
     /**
@@ -34,6 +40,22 @@ public class ProcessingPanel extends JPanel {
      * @param result the result to show (may be null)
      */
     public void showResult(ProcessingResult result) {
-        // TODO: implement this method as described in the Javadoc above.
+    	if (result==null)
+    	{
+    		 detailsArea.setText("");	
+    	}
+    	else if (result.isSuccess())
+    	{
+    		String data = "Customer: " + result.getCustomer().getName() + " | Parcel ID: " + result.getParcel().getId() + " | Fee: £" + String.format("%.2f", result.getFee());
+    		detailsArea.setText(data);
+    	}
+    	else
+    	{
+    		String data = result.getMessage();
+    		detailsArea.setText(data);
+    	}
+    	
     }
+
+
 }
