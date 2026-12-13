@@ -11,6 +11,8 @@ import controller.DepotController;
 import javax.swing.*;
 import java.awt.*;
 
+
+
 /**
  * The main application window. Implements DepotController.DepotListener
  * (the Observer role) so that it is notified, and refreshes its child
@@ -33,7 +35,21 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      * @param controller the application's controller
      */
     public DepotManagerFrame(DepotController controller) {
-        // TODO: implement this constructor as described in the Javadoc above.
+    	this.controller=controller;
+    	setTitle("Depot Manager");
+    	setSize(1000,800);
+    	setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(2, 2));
+
+        add(new ControlPanel(controller,processingPanel));
+        add(processingPanel);
+        add(customerQueuePanel);
+        add(parcelListPanel);
+        controller.addListener(this);
+        onDepotUpdated();
+        
+        
+    
     }
 
     /**
@@ -42,6 +58,8 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      */
     @Override
     public void onDepotUpdated() {
-        // TODO: implement this method as described in the Javadoc above.
+        parcelListPanel.refresh(controller.getParcelMap());
+        customerQueuePanel.refresh(controller.getCustomerQueue());
+    
     }
 }
