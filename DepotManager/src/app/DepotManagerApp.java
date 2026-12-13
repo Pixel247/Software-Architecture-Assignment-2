@@ -43,6 +43,14 @@ public class DepotManagerApp {
     	{
     		System.err.println("Customer file failed to load");
     	}
-
+    	
+    	try
+    	{
+    		depotController.loadParcelsFromFile("parcels.txt");
+    	}
+    	catch (IOException | InvalidParcelDataException error)
+    	{
+    		System.err.println("Parcel file failed to load");
+    	}
     }
 }
