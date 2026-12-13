@@ -7,12 +7,14 @@
 package view;
 
 import controller.DepotController;
+import java.io.IOException;
 import model.ProcessingResult;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+
 
 /** Holds the buttons the user interacts with to drive the simulation. */
 public class ControlPanel extends JPanel {
@@ -35,6 +37,29 @@ public class ControlPanel extends JPanel {
      * @param processingPanel the panel in which to show each processing result
      */
     public ControlPanel(DepotController controller, ProcessingPanel processingPanel) {
-        // TODO: implement this constructor as described in the Javadoc above.
-    }
+    	setLayout (new FlowLayout());
+    	add(endDayButton);
+    	add(processNextButton);
+    	
+    	processNextButton.addActionListener(new ActionListener() { 
+    		public void actionPerformed (ActionEvent action) {
+    			ProcessingResult result = controller.processNextCustomer();
+    			processingPanel.showResult(result);
+    		}
+    	});
+    	
+    	endDayButton.addActionListener(new ActionListener() {
+    		public void actionPerformed (ActionEvent action) {
+    			try { 
+    				controller.endDay("report.txt","log.txt");
+    				JOptionPane.showMessageDialog(null, "End of Day was completed successfully");
+    			}
+    			catch (IOException ex){
+    				JOptionPane.showMessageDialog(null, "End of Day was not successfuly completed");
+    			}
+    			
+    		}
+    	});
+    	
+            }
 }
