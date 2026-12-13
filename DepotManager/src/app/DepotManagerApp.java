@@ -37,7 +37,7 @@ public class DepotManagerApp {
     	DepotController depotController = new DepotController(parcelMap, customerQueue, worker);
     	try 
     	{
-    		depotController.loadCustomersFromFile("customers.txt");
+    		depotController.loadCustomersFromFile("data/customers.txt");
     	}
     	catch (IOException error)
     	{
@@ -46,11 +46,19 @@ public class DepotManagerApp {
     	
     	try
     	{
-    		depotController.loadParcelsFromFile("parcels.txt");
+    		depotController.loadParcelsFromFile("data/parcels.txt");
     	}
     	catch (IOException | InvalidParcelDataException error)
     	{
     		System.err.println("Parcel file failed to load");
     	}
+    	
+    	SwingUtilities.invokeLater(new Runnable(){
+    		public void run()
+    		{
+    			DepotManagerFrame frame = new DepotManagerFrame(depotController);
+    			frame.setVisible(true);
+    		}
+    	});
     }
 }
