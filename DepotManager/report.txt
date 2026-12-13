@@ -1,0 +1,23 @@
+=== END OF DAY REPORT ===
+COLLECTED PARCELS:
+ID: C101 | Fee 7.4
+ID: C105 | Fee 20.7
+ID: C200 | Fee 7.4
+ID: C45 | Fee 13.0
+ID: X59 | Fee 3.15
+ID: C112 | Fee 8.25
+ID: X210 | Fee 12.06
+ID: C88 | Fee 4.8
+ID: X73 | Fee 7.02
+ID: C415 | Fee 28.4
+ID: X120 | Fee 1.31
+ID: C250 | Fee 10.9
+ID: X301 | Fee 4.41
+UNCOLLECTED PARCELS:
+ID: C307 | Weight: 3.0 | Dimensions: 1.0 x 1.0 x 1.0 | Days In Depot: 0
+ID: C99 | Weight: 20.0 | Dimensions: 5.0 x 2.0 x 1.0 | Days In Depot: 14
+SUMMARY:
+Total parcels: 15
+Collected: 13
+Uncollected: 2
+Total fees collected: £128.80

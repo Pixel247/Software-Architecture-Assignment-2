@@ -1,0 +1,15 @@
+[2026-12-13 14:56:20]15 customers loaded from data/customers.txt
+[2026-12-13 14:56:20]15 parcels loaded from data/parcels.txt
+[2026-12-13 14:56:24]Parcel ID | C101 | Customer | John Brown | Fee | £7.4
+[2026-12-13 14:56:24]Parcel ID | C200 | Customer | Mary Smith | Fee | £7.4
+[2026-12-13 14:56:24]Parcel ID | X59 | Customer | Sue Jones | Fee | £3.15
+[2026-12-13 14:56:24]Parcel ID | C45 | Customer | Tim Baker | Fee | £13.0
+[2026-12-13 14:56:25]Parcel ID | C105 | Customer | Brian Hunter | Fee | £20.7
+[2026-12-13 14:56:25]Parcel ID | C112 | Customer | Aisha Patel | Fee | £8.25
+[2026-12-13 14:56:25]Parcel ID | X210 | Customer | David Okafor | Fee | £12.06
+[2026-12-13 14:56:25]Parcel ID | C88 | Customer | Emma Wilson | Fee | £4.8
+[2026-12-13 14:56:25]Parcel ID | X73 | Customer | Liam O'Connor | Fee | £7.02
+[2026-12-13 14:56:25]Parcel ID | C415 | Customer | Grace Mwangi | Fee | £28.4
+[2026-12-13 14:56:25]Parcel ID | X120 | Customer | Oliver Chen | Fee | £1.31
+[2026-12-13 14:56:26]Parcel ID | C250 | Customer | Sophie Turner | Fee | £10.9
+[2026-12-13 14:56:26]Parcel ID | X301 | Customer | Hannah Lee | Fee | £4.41
