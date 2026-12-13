@@ -8,9 +8,12 @@ package app;
 
 import controller.DepotController;
 import model.CustomerQueue;
+import model.InvalidParcelDataException;
 import model.ParcelMap;
 import model.Worker;
 import view.DepotManagerFrame;
+
+import java.io.IOException;
 
 import javax.swing.*;
 
@@ -27,6 +30,19 @@ public class DepotManagerApp {
      * @param args command-line arguments (not used)
      */
     public static void main(String[] args) {
-        // TODO: implement this method as described in the Javadoc above.
+    	ParcelMap parcelMap = new ParcelMap();
+    	CustomerQueue customerQueue = new CustomerQueue();
+    	Worker worker = new Worker("Depot Worker");
+    	
+    	DepotController depotController = new DepotController(parcelMap, customerQueue, worker);
+    	try 
+    	{
+    		depotController.loadCustomersFromFile("customers.txt");
+    	}
+    	catch (IOException error)
+    	{
+    		System.err.println("Customer file failed to load");
+    	}
+
     }
 }
