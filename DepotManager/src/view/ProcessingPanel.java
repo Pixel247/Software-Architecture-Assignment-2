@@ -27,7 +27,7 @@ public class ProcessingPanel extends JPanel {
     public ProcessingPanel() {
     	setLayout(new BorderLayout());
 
-        add(new JLabel("Latest Proccess Customer"), BorderLayout.NORTH);
+        add(new JLabel("Latest Processing Result"), BorderLayout.NORTH);
         detailsArea.setEditable(false);
         add(new JScrollPane(detailsArea), BorderLayout.CENTER);
     }

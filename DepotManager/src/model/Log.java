@@ -57,7 +57,7 @@ public final class Log {
      */
     public void logEvent(String message) {
     	String timeStamp= LocalDateTime.now().format(TIMESTAMP_FORMAT);
-    	buffer.append("[" + timeStamp + "]"+ message);
+    	buffer.append("[" + timeStamp + "] "+ message);
     	buffer.append(System.lineSeparator());
     }
 

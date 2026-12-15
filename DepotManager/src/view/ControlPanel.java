@@ -55,7 +55,7 @@ public class ControlPanel extends JPanel {
     				JOptionPane.showMessageDialog(null, "End of Day was completed successfully");
     			}
     			catch (IOException ex){
-    				JOptionPane.showMessageDialog(null, "End of Day was not successfuly completed");
+    				JOptionPane.showMessageDialog(null, "End of Day was not successfully completed");
     			}
     			
     		}
